@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Programming – Module 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>R Programming – Module 1</h1>
+    <p>Introduction to Data Science &amp; AI, Introduction to R</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="python.html">Python</a>
+    <a href="rprogramming.html">R Programming</a>
+</nav>
+
+<section class="container subject-page r-page">
+
+    <div class="download-section">
+        <a href="pdf/r-module1-notes.pdf" class="download-btn" download>
+            📥 Download R Module 1 Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 1: Introduction to Data Science &amp; AI, R</h2>
+
+    <!-- SECTION 1: INTRO TO DATA SCIENCE & AI -->
+    <div class="chapter-list">
+
+        <article class="note-card">
+            <h3>1. Introduction to Data Science &amp; AI</h3>
+
+            <p><b>Data Science</b> is the process of collecting, cleaning, analyzing and interpreting data to
+                extract useful information for decision making.</p>
+            <p><b>Artificial Intelligence (AI)</b> is the field of making computers behave intelligently –
+                performing tasks like learning, reasoning, planning, pattern recognition, etc.</p>
+
+            <h4>1.1 Data Science &amp; AI in Various Fields</h4>
+            <ul>
+                <li><b>Healthcare:</b> Disease prediction, medical image analysis.</li>
+                <li><b>Finance:</b> Fraud detection, credit scoring, stock prediction.</li>
+                <li><b>E-commerce:</b> Recommendation systems (Amazon, Flipkart).</li>
+                <li><b>Transport:</b> Route optimisation, cab price prediction.</li>
+            </ul>
+
+            <h4>1.2 Data Science Life Cycle (Simple View)</h4>
+            <ol>
+                <li><b>Problem Understanding</b> – What question are we trying to answer?</li>
+                <li><b>Data Collection</b> – From databases, web, sensors, files, etc.</li>
+                <li><b>Data Cleaning</b> – Handle missing values, remove noise.</li>
+                <li><b>Exploratory Analysis</b> – Graphs, summary statistics.</li>
+                <li><b>Model Building</b> – Apply ML algorithms.</li>
+                <li><b>Evaluation</b> – Check accuracy, error, etc.</li>
+                <li><b>Deployment</b> – Put the model into real use.</li>
+            </ol>
+
+            <div class="note-box">
+                <h4>Example: Simple Data Science Question</h4>
+                <p><b>Problem:</b> “Will a student pass or fail based on study hours?”</p>
+                <p><b>Data:</b> Table of students with columns – <code>hours_studied</code>, <code>attendance</code>, <code>result</code>.</p>
+                <p><b>Goal:</b> Use data from previous years to build a model that can predict the result of a new student.</p>
+            </div>
+
+            <h4>1.3 Types of Data</h4>
+            <ul>
+                <li><b>Numeric:</b> Numbers (marks, salary, age, temperature).</li>
+                <li><b>Categorical:</b> Labels or categories (male/female, city, branch).</li>
+                <li><b>Graphical Data:</b> Images, charts, plots.</li>
+                <li><b>High Dimensional Data:</b> Data with very many features (for example, 10,000 genes for each patient).</li>
+            </ul>
+
+            <h4>1.4 Digital Data Classification</h4>
+            <ul>
+                <li><b>Structured:</b> Well-organized tables (rows &amp; columns) – e.g. SQL tables, Excel.</li>
+                <li><b>Semi-Structured:</b> Not fixed columns but has some tags – e.g. JSON, XML.</li>
+                <li><b>Unstructured:</b> Free text, images, audio, video, social media posts.</li>
+            </ul>
+
+            <h4>1.5 Sources of Data</h4>
+            <ul>
+                <li><b>Time Series Data:</b> Collected over time – daily stock price, hourly temperature.</li>
+                <li><b>Transactional Data:</b> Each transaction in a system – shopping bill, ATM usage.</li>
+                <li><b>Biological Data:</b> DNA sequences, patient reports.</li>
+                <li><b>Spatial Data:</b> Maps, GPS coordinates.</li>
+                <li><b>Social Network Data:</b> Followers graph, likes, shares.</li>
+            </ul>
+
+        </article>
+
+        <!-- SECTION 2: INTRODUCTION TO R -->
+        <article class="note-card">
+            <h3>2. Introduction to R</h3>
+
+            <h4>2.1 What is R?</h4>
+            <p><b>R</b> is a programming language and environment designed for statistics,
+               data analysis and graphics. It provides built-in functions for statistical
+               tests, plotting and data manipulation.</p>
+
+            <h4>2.2 Features of R</h4>
+            <ul>
+                <li>Open source and free.</li>
+                <li>Rich collection of packages for statistics, ML, visualization.</li>
+                <li>Works well with CSV, Excel, databases.</li>
+                <li>Produces high quality plots and graphs.</li>
+            </ul>
+
+            <h4>2.3 R Environment &amp; RStudio</h4>
+            <p>R can be used through:</p>
+            <ul>
+                <li><b>R Console:</b> Basic command-line interface.</li>
+                <li><b>RStudio:</b> Popular IDE with script editor, console, plots &amp; environment window.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: First R Command</h4>
+                <pre><code># In R or RStudio console
+1 + 5
+sqrt(16)
+print("Hello Data Science")
+                </code></pre>
+                <p>✔ R directly executes the expressions and prints the result in the console.</p>
+            </div>
+
+            <h4>2.4 Basic Syntax: Assignment &amp; Modes</h4>
+            <ul>
+                <li><b>Assignment operators:</b> <code>&lt;-</code>, <code>=</code>, <code>-&gt;</code></li>
+                <li><b>Modes (basic types):</b> numeric, character, logical, complex.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Assignment and Data Types</h4>
+                <pre><code># assignments
+x &lt;- 10          # numeric
+name &lt;- "Riya"   # character
+flag &lt;- TRUE     # logical
+
+class(x)         # "numeric"
+class(name)      # "character"
+class(flag)      # "logical"
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- SECTION 3: OPERATORS & SPECIAL NUMBERS -->
+        <article class="note-card">
+            <h3>3. Operators, Special Numbers &amp; Logical Values</h3>
+
+            <h4>3.1 Operators in R</h4>
+            <ul>
+                <li><b>Arithmetic:</b> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, <code>%%</code>, <code>%/%</code></li>
+                <li><b>Relational:</b> <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code></li>
+                <li><b>Logical:</b> <code>&amp;</code>, <code>|</code>, <code>!</code></li>
+            </ul>
+
+            <h4>3.2 Special Numbers</h4>
+            <ul>
+                <li><code>NaN</code> – Not a number (e.g. 0/0).</li>
+                <li><code>Inf</code> – Infinity (e.g. 1/0).</li>
+                <li><code>-Inf</code> – Negative infinity.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Operators and Special Numbers</h4>
+                <pre><code>a &lt;- 7
+b &lt;- 3
+
+a + b        # 10
+a / b        # 2.333333
+a %% b       # 1 (remainder)
+a &gt; b        # TRUE
+
+0 / 0        # NaN
+1 / 0        # Inf
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- SECTION 4: BASIC & HELP FUNCTIONS -->
+        <article class="note-card">
+            <h3>4. Basic Functions and Help in R</h3>
+
+            <p>R comes with many built-in functions for common tasks.</p>
+
+            <h4>4.1 Common Basic Functions</h4>
+            <ul>
+                <li><code>sum(x)</code>, <code>mean(x)</code>, <code>min(x)</code>, <code>max(x)</code>, <code>length(x)</code></li>
+                <li><code>round(x, digits)</code>, <code>sort(x)</code></li>
+            </ul>
+
+            <h4>4.2 Getting Help</h4>
+            <ul>
+                <li><code>help(function_name)</code></li>
+                <li><code>?function_name</code></li>
+                <li><code>help.search("keyword")</code></li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Using Basic Functions</h4>
+                <pre><code>x &lt;- c(10, 20, 30, 40)
+
+sum(x)        # 100
+mean(x)       # 25
+length(x)     # 4
+sort(x, decreasing = TRUE)   # 40 30 20 10
+
+help(mean)    # shows documentation for mean()
+?sum          # help for sum()
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- SECTION 5: DATA STRUCTURES & CONTROL STRUCTURES -->
+        <article class="note-card">
+            <h3>5. R Data Structures &amp; Control Structures</h3>
+
+            <h4>5.1 Important Data Structures</h4>
+            <ul>
+                <li><b>Vector:</b> One-dimensional collection of elements of same type.</li>
+                <li><b>Matrix:</b> 2D collection arranged in rows and columns.</li>
+                <li><b>Data Frame:</b> Table with columns possibly of different types.</li>
+                <li><b>List:</b> Collection of elements of possibly different types.</li>
+            </ul>
+
+            <h4>5.2 Control Structures</h4>
+            <ul>
+                <li><code>if</code>, <code>if...else</code></li>
+                <li><code>for</code> loop</li>
+                <li><code>while</code> loop</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Simple if-else and for Loop</h4>
+                <pre><code>x &lt;- 5
+
+if (x %% 2 == 0) {
+  print("Even")
+} else {
+  print("Odd")
+}
+
+marks &lt;- c(45, 67, 89)
+for (m in marks) {
+  print(m)
+}
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- SECTION 6: VECTORS IN DETAIL -->
+        <article class="note-card">
+            <h3>6. Vectors in R</h3>
+
+            <p>A <b>vector</b> is the most basic data structure in R. It is ordered and contains elements of the same mode.</p>
+
+            <h4>6.1 Creating Vectors</h4>
+            <ul>
+                <li>Using <code>c()</code>: <code>v &lt;- c(1, 2, 3)</code></li>
+                <li>Using sequences: <code>1:10</code> or <code>seq(1, 10, by = 2)</code></li>
+                <li>Repeating values: <code>rep(5, times = 3)</code></li>
+            </ul>
+
+            <h4>6.2 Indexing &amp; Slicing</h4>
+            <ul>
+                <li>Positive indices: <code>v[1]</code>, <code>v[2:4]</code></li>
+                <li>Negative indices to remove: <code>v[-1]</code></li>
+                <li>Logical indexing: <code>v[v &gt; 5]</code></li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Vector Operations</h4>
+                <pre><code>v &lt;- c(10, 20, 30, 40, 50)
+
+v[1]          # first element
+v[2:4]        # 20 30 40
+v[-1]         # all except first
+v[v &gt;= 30]    # elements greater than or equal to 30
+
+# adding and removing
+v &lt;- c(v, 60)     # add at end
+v &lt;- v[-2]        # remove 2nd element
+                </code></pre>
+            </div>
+
+            <h4>6.3 Recycling Rule</h4>
+            <p>When we operate two vectors of different lengths, R repeats (recycles)
+               the shorter vector.</p>
+
+            <div class="note-box">
+                <h4>Example: Recycling</h4>
+                <pre><code>a &lt;- c(1, 2, 3, 4)
+b &lt;- c(10, 20)
+
+a + b      # (1+10, 2+20, 3+10, 4+20) → 11 22 13 24
+                </code></pre>
+            </div>
+
+            <h4>6.4 Missing, NULL and Filtering</h4>
+            <ul>
+                <li><code>NA</code> represents missing values.</li>
+                <li><code>NULL</code> represents an empty object.</li>
+                <li>Use <code>is.na()</code> to test missing values; <code>na.omit()</code> to remove them.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Handling NA Values</h4>
+                <pre><code>v &lt;- c(10, 20, NA, 40)
+
+is.na(v)          # FALSE FALSE TRUE FALSE
+mean(v)           # NA
+mean(v, na.rm=TRUE)   # 23.33333 (ignores NA)
+
+na.omit(v)        # 10 20 40
+                </code></pre>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | R Programming – Module 1
+</footer>
+
+</body>
+</html>

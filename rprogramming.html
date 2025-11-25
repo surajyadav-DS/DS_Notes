@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Programming Notes - First Year Data Science</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>R Programming Notes</h1>
+    <p>Data Handling & Basic Plots</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="python.html">Python</a>
+    <a href="r_module1.html">r_module1</a>
+    <a href="r_module2.html">r_module2</a>
+    <a href="r_module3.html">r_module3</a>
+</nav>
+
+<section class="container subject-page">
+
+    <!-- MAIN PDF DOWNLOAD BUTTON -->
+    <div class="download-section">
+        <a href="pdf/r-full-notes.pdf" class="download-btn" download>
+            Download Full R Programming Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Chapters / Units</h2>
+
+    <div class="chapter-list">
+
+        <div class="note-card">
+            <h3>Unit 1: Introduction to R</h3>
+            <ul>
+                <li>What is R?</li>
+                <li>RStudio Interface</li>
+                <li>Basic Commands in Console</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example Commands:</h4>
+                <pre><code># In R console
+1 + 5
+sqrt(25)
+log(10)</code></pre>
+                <p>✔️ R can be used like a calculator for quick math operations.</p>
+            </div>
+
+            <div class="unit-download">
+                <a href="pdf/r-unit1.pdf" download>📥 Download Unit 1 Notes (PDF)</a>
+            </div>
+
+            <a href="r_module1.html" class="quiz-btn">Start module 1</a>
+        </div>
+
+        <div class="note-card">
+            <h3>Unit 2: Data Types & Vectors</h3>
+            <ul>
+                <li>Numeric, Character, Logical</li>
+                <li>Creating vectors using c()</li>
+                <li>Indexing vectors</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example (Vector):</h4>
+                <pre><code># vector of marks
+marks <- c(45, 67, 89, 76)
+mean(marks)
+length(marks)</code></pre>
+                <p>✔️ <code>mean()</code> gives average and <code>length()</code> gives total elements.</p>
+            </div>
+
+            <div class="unit-download">
+                <a href="pdf/r-unit2.pdf" download>📥 Download Unit 2 Notes (PDF)</a>
+            </div>
+
+            <a href="r_module2.html" class="quiz-btn">Start module 2</a>
+        </div>
+
+        <div class="note-card">
+            <h3>Unit 3: Basic Plots</h3>
+            <ul>
+                <li>barplot()</li>
+                <li>hist()</li>
+                <li>pie()</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example (Bar Plot):</h4>
+                <pre><code>subjects <- c("Maths", "Stats", "Python")
+marks <- c(80, 75, 90)
+barplot(marks, names.arg = subjects,
+        main = "Marks in Each Subject")</code></pre>
+                <p>✔️ Draws a bar chart of marks for each subject.</p>
+            </div>
+
+            <div class="unit-download">
+                <a href="pdf/r-unit3.pdf" download>📥 Download Unit 3 Notes (PDF)</a>
+            </div>
+
+            <a href="r_module3.html" class="quiz-btn">Start module 3</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | R Programming
+</footer>
+
+</body>
+</html>

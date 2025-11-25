@@ -1,0 +1,402 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eef2f7;
+}
+
+header {
+    background-color: #0046a3;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #00357a;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    text-align: center;
+    padding: 40px 10px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background-color: #fff;
+    width: 260px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h3 {
+    color: #0046a3;
+    margin-bottom: 10px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #0046a3;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.btn:hover {
+    background-color: #002e66;
+}
+
+footer {
+    background-color: #00357a;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 40px;
+}
+
+
+/* Download button + PDF links */
+
+.download-section {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.download-btn {
+    display: inline-block;
+    background-color: #ff9800;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.download-btn:hover {
+    background-color: #e68900;
+}
+
+.unit-download {
+    margin-top: 10px;
+}
+
+.unit-download a {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #0046a3;
+}
+
+.unit-download a:hover {
+    text-decoration: underline;
+}
+
+
+/*statistics*/
+/* ================================
+   STATISTICS PAGE — Custom Styles
+================================ */
+
+.subject-page h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    color: #00357a;
+}
+
+/* Chapters listing */
+.chapter-list {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Card layout */
+.note-card {
+    background-color: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-left: 6px solid #0046a3;
+    transition: 0.3s;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+}
+
+.note-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    color: #00357a;
+    font-weight: bold;
+}
+
+/* Topics list inside card */
+.note-card ul {
+    margin: 10px 0 14px 18px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Example / formula box */
+.note-box {
+    background-color: #f2f6ff;
+    border-left: 5px solid #0046a3;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 0.93rem;
+}
+
+.note-box h4 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+    color: #002e66;
+    font-weight: bold;
+}
+
+/* Quiz button */
+.quiz-btn {
+    display: inline-block;
+    background-color: #28a745;
+    color: #fff;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.quiz-btn:hover {
+    background-color: #1e7b34;
+}
+
+/* PDF download link */
+.unit-download {
+    margin: 10px 0;
+}
+
+.unit-download a {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #0046a3;
+    font-weight: bold;
+}
+
+.unit-download a:hover {
+    text-decoration: underline;
+}
+
+/* Full notes download section */
+.download-section {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.download-btn {
+    background-color: #ff9800;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.download-btn:hover {
+    background-color: #db8400;
+}
+
+/*pyhton */
+
+/* ================================
+   PYTHON PAGES  (python.html + module1/2/3)
+   ================================ */
+
+.python-page h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    color: #145a32;           /* dark green for Python section title */
+}
+
+/* Layout for unit/module cards */
+.python-page .chapter-list {
+    max-width: 950px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* Card for each topic / unit */
+.python-page .note-card {
+    background-color: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-left: 6px solid #1e8449;  /* green accent */
+    transition: 0.3s;
+}
+
+.python-page .note-card:hover {
+    transform: translateY(-5px);
+}
+
+.python-page .note-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+    color: #145a32;
+    font-weight: 700;
+}
+
+.python-page .note-card ul {
+    margin: 8px 0 12px 18px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Example / explanation box */
+.python-page .note-box {
+    background-color: #ecf9f1;
+    border-left: 5px solid #1e8449;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin: 10px 0 12px;
+    font-size: 0.93rem;
+}
+
+.python-page .note-box h4 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+    color: #145a32;
+    font-weight: 600;
+}
+
+/* Code styling inside examples */
+.python-page pre {
+    background-color: #9922c9;
+    color: #f8f8f8;
+    padding: 10px 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.python-page code {
+    font-family: "Consolas", "Courier New", monospace;
+}
+
+/* Main download button (full module PDF) */
+.python-page .download-section {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.python-page .download-btn {
+    background-color: #e67e22;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-block;
+    margin: 4px;
+}
+
+.python-page .download-btn:hover {
+    background-color: #cf6a14;
+}
+
+/* Unit-wise PDF links */
+.python-page .unit-download {
+    margin: 8px 0;
+}
+
+.python-page .unit-download a {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #1e8449;
+    font-weight: 600;
+}
+
+.python-page .unit-download a:hover {
+    text-decoration: underline;
+}
+
+/* Quiz button (reuse for exercise/MCQ) */
+.python-page .quiz-btn {
+    display: inline-block;
+    background-color: #2e86c1;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.python-page .quiz-btn:hover {
+    background-color: #21618c;
+}
+
+/* Optional: small module navigation links if you add them */
+.python-module-links {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.python-module-links a {
+    display: inline-block;
+    margin: 0 6px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #1e8449;
+    color: #1e8449;
+}
+
+.python-module-links a:hover {
+    background-color: #1e8449;
+    color: #fff;
+}
+

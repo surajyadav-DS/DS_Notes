@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming – Module 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Python Programming Notes</h1>
+    <p>Module 1: Introduction, Data Types, Input/Output, Operators, Control Statements</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="python.html">Python</a>
+    <a href="rprogramming.html">R Programming</a>
+    <a href="pythonmodule2.html">Python (Module 2)</a>
+    <a href="pythonmodule3.html">Python (Module 3)</a>
+</nav>
+
+<section class="container subject-page python-page">
+
+    <!-- Main module PDF download (optional) -->
+    <div class="download-section">
+        <!-- change PDF path/name as you like -->
+        <a href="pdf/python-module1-notes.pdf" class="download-btn" download>
+            📥 Download Module 1 Python Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 1 – Detailed Concepts with Examples</h2>
+
+    <div class="chapter-list">
+
+        <!-- 1. INTRODUCTION TO PYTHON LANGUAGE -->
+        <div class="note-card">
+            <h3>1. Introduction to Python Language</h3>
+            <ul>
+                <li><b>Overview:</b> Python is a high-level, interpreted, object-oriented language.</li>
+                <li><b>Features:</b> Simple syntax, large standard library, cross-platform, open source.</li>
+                <li><b>Execution of a Program:</b> Write code in a .py file → run using Python interpreter.</li>
+                <li><b>Python Interpreter:</b> Program that reads and executes Python code line by line.</li>
+                <li><b>Comparison with C &amp; Java:</b> Python is easier to write, no need to declare types.</li>
+                <li><b>Installing Python:</b> Download from python.org → install → open IDLE or VS Code.</li>
+                <li><b>IDLE:</b> Official simple IDE for writing and running Python programs.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: First Python Program</h4>
+                <pre><code># hello.py
+print("Hello, Data Science!")
+
+# Run in terminal / command prompt:
+# python hello.py
+</code></pre>
+                <p>✔ When you run this program, the interpreter reads the file and prints the text on the screen.</p>
+            </div>
+        </div>
+
+        <!-- 2. DATA TYPES, VARIABLES AND OTHER BASIC ELEMENTS -->
+        <div class="note-card">
+            <h3>2. Data Types, Variables and Other Basic Elements</h3>
+            <ul>
+                <li><b>Variables:</b> Names that store values. Example: <code>x = 10</code>, <code>name = "Suraj"</code>.</li>
+                <li><b>Numeric Types:</b> <code>int</code>, <code>float</code>, <code>complex</code>.</li>
+                <li><b>Boolean:</b> Logical values <code>True</code> or <code>False</code>.</li>
+                <li><b>Strings:</b> Text data enclosed in quotes, e.g. <code>"Hello"</code>.</li>
+                <li><b>Lists:</b> Ordered, mutable collection – <code>[1, 2, 3]</code>.</li>
+                <li><b>Tuples:</b> Ordered, immutable collection – <code>(1, 2, 3)</code>.</li>
+                <li><b>Sets:</b> Unordered collection of unique elements – <code>{1, 2, 3}</code>.</li>
+                <li><b>Dictionaries:</b> Key–value pairs – <code>{"name": "Ali", "age": 20}</code>.</li>
+                <li><b>Comments:</b> Start with <code>#</code>, ignored by interpreter.</li>
+                <li><b>Docstrings:</b> String at the top of a function/module that explains purpose.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Using Basic Elements</h4>
+                <pre><code># single-line comment: store student info
+name = "Priya"          # string
+age = 18                # integer
+marks = [78, 85, 92]    # list
+is_pass = True          # boolean
+
+print("Name:", name)
+print("First mark:", marks[0])
+
+def average(m):
+    """Return average of marks list m."""   # docstring
+    return sum(m) / len(m)
+
+print("Average marks:", average(marks))
+</code></pre>
+                <p>✔ Shows variables of different data types, list indexing, comment and a function with docstring.</p>
+            </div>
+        </div>
+
+        <!-- 3. OPERATORS -->
+        <div class="note-card">
+            <h3>3. Operators in Python</h3>
+            <ul>
+                <li><b>Arithmetic:</b> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code> (floor), <code>%</code> (mod), <code>**</code> (power).</li>
+                <li><b>Assignment:</b> <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, etc.</li>
+                <li><b>Unary Minus:</b> Changes sign: <code>x = -y</code>.</li>
+                <li><b>Relational:</b> <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>.</li>
+                <li><b>Logical:</b> <code>and</code>, <code>or</code>, <code>not</code>.</li>
+                <li><b>Bitwise:</b> <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>~</code>.</li>
+                <li><b>Membership:</b> <code>in</code>, <code>not in</code>.</li>
+                <li><b>Identity:</b> <code>is</code>, <code>is not</code> – check if two variables refer to same object.</li>
+                <li><b>Precedence:</b> Order in which operators are evaluated.</li>
+                <li><b>Associativity:</b> Direction (left/right) when operators have same precedence.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Using Different Operators</h4>
+                <pre><code>a = 10
+b = 3
+
+print("a + b =", a + b)        # arithmetic
+print("a // b =", a // b)      # floor division
+
+x = 5
+x += 2                         # assignment (x = x + 2)
+print("x after += 2:", x)
+
+print("a &gt; b ?", a &gt; b)          # relational
+print("a &gt; 0 and b &gt; 0 ?", a &gt; 0 and b &gt; 0)  # logical
+
+nums = [1, 2, 3, 4]
+print(3 in nums)               # membership → True
+</code></pre>
+                <p>✔ Demonstrates arithmetic, assignment, relational, logical and membership operators in one small program.</p>
+            </div>
+        </div>
+
+        <!-- 4. INPUT AND OUTPUT OPERATIONS -->
+        <div class="note-card">
+            <h3>4. Input and Output Operations</h3>
+            <ul>
+                <li><b>Input Function:</b> <code>input()</code> reads data from user as a string.</li>
+                <li><b>Type Conversion:</b> Use <code>int()</code>, <code>float()</code> to convert input to number.</li>
+                <li><b>Output Statements:</b> <code>print()</code> displays data on screen.</li>
+                <li><b>Formatting Output:</b> Using commas, <code>f-strings</code>, or <code>format()</code>.</li>
+                <li><b>Command Line Arguments:</b> Values passed from terminal using <code>sys.argv</code> (optional for beginners).</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Simple Input &amp; Formatted Output</h4>
+                <pre><code>name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+percentage = float(input("Enter your percentage: "))
+
+# normal print
+print("Name:", name, "Age:", age)
+
+# formatted output using f-string
+print(f"{name} is {age} years old and scored {percentage}%")
+</code></pre>
+                <p>✔ Shows how to take input from the user and print it in a clean, formatted way.</p>
+            </div>
+        </div>
+
+        <!-- 5. CONTROL STATEMENTS -->
+        <div class="note-card">
+            <h3>5. Control Statements</h3>
+            <ul>
+                <li><b>if Statement:</b> Executes block only if condition is true.</li>
+                <li><b>if-else:</b> Two-way decision.</li>
+                <li><b>elif Ladder:</b> Multiple conditions.</li>
+                <li><b>while Loop:</b> Repeats while condition is true.</li>
+                <li><b>for Loop:</b> Iterates over sequence (list, string, range, etc.).</li>
+                <li><b>break:</b> Exit from loop immediately.</li>
+                <li><b>continue:</b> Skip current iteration and continue with next.</li>
+                <li><b>pass:</b> Does nothing, used as a placeholder.</li>
+                <li><b>assert:</b> Debugging check – stops program if condition is false.</li>
+                <li><b>return:</b> Sends value back from a function.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Using if, for, break and continue</h4>
+                <pre><code># print only positive numbers until user enters 0
+
+while True:
+    n = int(input("Enter a number (0 to stop): "))
+
+    if n == 0:
+        print("Loop ended.")
+        break           # exit loop
+
+    if n &lt; 0:
+        print("Negative number ignored.")
+        continue        # skip remaining part and ask again
+
+    print("You entered positive number:", n)
+</code></pre>
+                <p>✔ <b>break</b> stops the loop when user enters 0,  
+                   <b>continue</b> skips printing when number is negative,  
+                   normal flow prints positive values.</p>
+            </div>
+
+            <div class="note-box">
+                <h4>Example: Simple Function with return and assert</h4>
+                <pre><code>def square(x):
+    assert x &gt;= 0, "x must be non-negative"   # check condition
+    return x * x
+
+print(square(5))     # 25
+# print(square(-2))  # will raise AssertionError
+</code></pre>
+                <p>✔ <b>assert</b> is used for debugging: it ensures argument is non-negative,  
+                   <b>return</b> sends the result back to the caller.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | Python Programming – Module 1
+</footer>
+
+</body>
+</html>

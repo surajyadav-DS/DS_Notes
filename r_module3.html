@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Programming – Module 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>R Programming – Module 3</h1>
+    <p>Inferential Statistics with R</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="python.html">Python</a>
+    <a href="rprogramming.html">rprogramming </a>
+    <a href="r_module1.html">R Module 1</a>
+    <a href="r_module2.html">R Module 2</a>
+</nav>
+
+<section class="container subject-page r-page">
+
+    <div class="download-section">
+        <a href="pdf/r-module3-notes.pdf" class="download-btn" download>
+            📥 Download R Module 3 Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 3: Inferential Statistics with R</h2>
+
+    <div class="chapter-list">
+
+        <!-- 1. INTRO + TYPES OF LEARNING -->
+        <article class="note-card">
+            <h3>1. Inferential Statistics with R</h3>
+
+            <p><b>Inferential statistics</b> helps us draw conclusions about a population
+               based on data from a sample. In R, we often use regression and hypothesis
+               tests as inferential tools.</p>
+
+            <h4>1.1 Types of Learning</h4>
+            <ul>
+                <li><b>Supervised Learning:</b> Data has input variables (features) and output
+                    variable (target). Example: Predicting house price from area.</li>
+                <li><b>Unsupervised Learning:</b> Only input variables; goal is to find patterns
+                    or groups. Example: clustering customers.</li>
+            </ul>
+
+            <p>In this module we mainly focus on <b>supervised learning</b> using
+               <b>regression</b> (continuous target variable).</p>
+        </article>
+
+        <!-- 2. LINEAR REGRESSION CONCEPT -->
+        <article class="note-card">
+            <h3>2. Linear Regression – Concept</h3>
+
+            <p><b>Linear regression</b> models the relationship between:
+                <br>• one (simple regression) or more (multiple regression) <b>predictor</b> variables
+                <br>• and a continuous <b>target</b> variable.</p>
+
+            <p>Simple linear regression equation:</p>
+            <div class="note-box">
+                <p><b>Y = β₀ + β₁X + ε</b></p>
+                <ul>
+                    <li><b>Y</b> – target variable (dependent)</li>
+                    <li><b>X</b> – predictor variable (independent)</li>
+                    <li><b>β₀</b> – intercept</li>
+                    <li><b>β₁</b> – slope (change in Y for one unit change in X)</li>
+                    <li><b>ε</b> – error term</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- 3. SIMPLE LINEAR REGRESSION IN R -->
+        <article class="note-card">
+            <h3>3. Simple Linear Regression in R</h3>
+
+            <p>We use the function <code>lm()</code> (linear model) to fit regression models in R.</p>
+
+            <h4>3.1 Using <code>lm()</code></h4>
+            <p>Syntax: <code>lm(target ~ predictor, data = dataset)</code></p>
+
+            <div class="note-box">
+                <h4>Example: Predict marks from study hours</h4>
+                <pre><code># sample data
+hours  &lt;- c(1, 2, 3, 4, 5, 6)
+marks  &lt;- c(40, 45, 50, 60, 65, 70)
+
+df &lt;- data.frame(hours, marks)
+
+# fit simple linear regression: marks ~ hours
+model &lt;- lm(marks ~ hours, data = df)
+
+summary(model)   # detailed model output
+                </code></pre>
+                <p>✔ <code>summary(model)</code> shows estimates of β₀, β₁, R², F-statistic and p-values.</p>
+            </div>
+
+            <h4>3.2 Using <code>predict()</code> for New Values</h4>
+            <div class="note-box">
+                <pre><code># predict marks for a student who studied 3.5 hours
+new_data &lt;- data.frame(hours = 3.5)
+predict(model, newdata = new_data)
+                </code></pre>
+                <p>✔ <code>predict()</code> returns the estimated marks based on fitted line.</p>
+            </div>
+
+            <h4>3.3 Plotting and Fitting Regression Line</h4>
+            <div class="note-box">
+                <pre><code># scatter plot with regression line
+plot(df$hours, df$marks,
+     main = "Hours vs Marks",
+     xlab = "Hours Studied",
+     ylab = "Marks",
+     pch = 16)
+
+# add regression line
+abline(model, col = "blue", lwd = 2)
+                </code></pre>
+                <p>✔ The points show actual observations; the blue line is the fitted regression line.</p>
+            </div>
+        </article>
+
+        <!-- 4. MULTIPLE LINEAR REGRESSION -->
+        <article class="note-card">
+            <h3>4. Multiple Linear Regression</h3>
+
+            <p><b>Multiple linear regression</b> extends simple linear regression by allowing
+               more than one predictor variable.</p>
+
+            <p>Equation:</p>
+            <div class="note-box">
+                <p><b>Y = β₀ + β₁X₁ + β₂X₂ + … + βₖXₖ + ε</b></p>
+            </div>
+
+            <h4>4.1 Implementation in R</h4>
+            <div class="note-box">
+                <h4>Example: Predict marks from hours and attendance</h4>
+                <pre><code>hours      &lt;- c(2, 3, 4, 5, 6, 7)
+attendance &lt;- c(60, 70, 65, 80, 90, 85)
+marks      &lt;- c(45, 48, 52, 60, 68, 72)
+
+df &lt;- data.frame(hours, attendance, marks)
+
+multi_model &lt;- lm(marks ~ hours + attendance, data = df)
+
+summary(multi_model)
+                </code></pre>
+                <p>✔ The output gives coefficients for both predictors and overall model fit.</p>
+            </div>
+
+            <h4>4.2 Comparison with Simple Linear Regression</h4>
+            <ul>
+                <li>Simple regression uses only one predictor; multiple regression uses 2 or more.</li>
+                <li>Multiple regression can capture more complex relationships but may overfit if too
+                    many predictors are added.</li>
+                <li>We compare models using metrics like <b>R²</b>, <b>Adjusted R²</b> and F-statistic.</li>
+            </ul>
+        </article>
+
+        <!-- 5. CORRELATION MATRIX -->
+        <article class="note-card">
+            <h3>5. Correlation Matrix</h3>
+
+            <p><b>Correlation</b> measures linear relationship between two numeric variables.
+               It ranges from -1 to +1.</p>
+
+            <ul>
+                <li>+1 → perfect positive relationship</li>
+                <li>0 → no linear relationship</li>
+                <li>-1 → perfect negative relationship</li>
+            </ul>
+
+            <p>A <b>correlation matrix</b> shows correlations between all pairs of variables in a dataset.</p>
+
+            <div class="note-box">
+                <h4>Example: Correlation Matrix in R</h4>
+                <pre><code>df &lt;- data.frame(hours, attendance, marks)
+
+cor(df)     # correlation matrix
+                </code></pre>
+                <p>✔ Helps us see which predictors are strongly related to the target and to each other.</p>
+            </div>
+        </article>
+
+        <!-- 6. F-STATISTIC & MODEL SIGNIFICANCE -->
+        <article class="note-card">
+            <h3>6. F-Statistic and Model Significance</h3>
+
+            <p>The <b>F-statistic</b> in regression checks whether the overall model explains
+               a significant amount of variation in the target variable.</p>
+
+            <ul>
+                <li><b>Null hypothesis (H₀):</b> All regression coefficients (except intercept) are zero.</li>
+                <li><b>Alternative (H₁):</b> At least one coefficient is non-zero.</li>
+                <li>If p-value of F-statistic is small (e.g. &lt; 0.05), we reject H₀ and say
+                    the model is statistically significant.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Where to find F-statistic in R?</h4>
+                <pre><code>summary(multi_model)
+                </code></pre>
+                <p>✔ At the bottom of the summary output, R prints the F-statistic and its p-value.</p>
+            </div>
+        </article>
+
+        <!-- 7. TARGET vs PREDICTOR VARIABLES -->
+        <article class="note-card">
+            <h3>7. Target Variable vs Predictor Variables</h3>
+
+            <ul>
+                <li><b>Target variable (Dependent / Response):</b> The variable we want to predict.
+                    Example: <code>marks</code>.</li>
+                <li><b>Predictor variables (Independent / Features):</b> Variables used to make
+                    predictions. Example: <code>hours</code>, <code>attendance</code>.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Defining Target and Predictors in R</h4>
+                <pre><code># marks is target, hours and attendance are predictors
+model &lt;- lm(marks ~ hours + attendance, data = df)
+
+# view coefficients
+coef(model)
+
+# use model to predict target for new predictors
+new_students &lt;- data.frame(
+  hours      = c(4, 6),
+  attendance = c(75, 90)
+)
+
+predict(model, newdata = new_students)
+                </code></pre>
+                <p>✔ Clearly shows how predictors and target are used to train and then to predict.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | R Programming – Module 3
+</footer>
+
+</body>
+</html>

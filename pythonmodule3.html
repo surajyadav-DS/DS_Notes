@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python – Module 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Python Programming – Module 3</h1>
+    <p>NumPy, Pandas, Data Combining, Visualization with Matplotlib</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="python.html">Python (Module 1)</a>
+    <a href="pythonmodule2.html">Python (Module 2)</a>
+    <a href="pythonmodule3.html">Python (Module 3)</a>
+    <a href="rprogramming.html">R Programming</a>
+</nav>
+
+<section class="container subject-page python-page">
+
+    <div class="download-section">
+        <a href="pdf/python-module3-notes.pdf" class="download-btn" download>
+            📥 Download Module 3 Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 3 – Detailed Concepts with Examples</h2>
+
+    <div class="chapter-list">
+
+        <!-- INTRO TO NUMPY -->
+        <div class="note-card">
+            <h3>1. Introduction to NumPy</h3>
+            <ul>
+                <li><b>NumPy:</b> Numerical Python library, used for fast array and matrix operations.</li>
+                <li>Provides <b>ndarray</b>, a powerful n-dimensional array object.</li>
+                <li>Supports vectorized operations, broadcasting, aggregation, boolean indexing and more.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Creating and Using NumPy Arrays</h4>
+                <pre><code>import numpy as np
+
+# 1D array
+a = np.array([1, 2, 3, 4])
+
+print("Array a:", a)
+print("Shape:", a.shape)
+print("Mean:", a.mean())
+print("Sum:", a.sum())
+
+# element-wise operations
+b = a * 2
+print("a * 2:", b)
+
+# boolean mask
+print("Greater than 2:", a[a &gt; 2])</code></pre>
+                <p>✔ Demonstrates creation, basic statistics, vector operations and boolean indexing.</p>
+            </div>
+        </div>
+
+        <!-- DATA MANIPULATION WITH PANDAS -->
+        <div class="note-card">
+            <h3>2. Data Manipulation with Pandas</h3>
+            <ul>
+                <li><b>Pandas:</b> Library for working with tabular data (rows &amp; columns).</li>
+                <li>Main objects: <b>Series</b> (1D) and <b>DataFrame</b> (2D).</li>
+                <li>Common tasks: reading data, selecting rows/columns, filtering, handling missing values.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Basic Pandas DataFrame</h4>
+                <pre><code>import pandas as pd
+
+data = {
+    "Name": ["Asha", "Bhavesh", "Chetan"],
+    "Marks": [85, 90, 78],
+    "City": ["Pune", "Mumbai", "Nashik"]
+}
+
+df = pd.DataFrame(data)
+
+print("DataFrame:")
+print(df)
+
+# selecting a column
+print("Marks column:")
+print(df["Marks"])
+
+# filtering
+print("Students with marks &gt;= 85:")
+print(df[df["Marks"] &gt;= 85])</code></pre>
+                <p>✔ Shows creation of a DataFrame, column selection and simple filtering.</p>
+            </div>
+        </div>
+
+        <!-- COMBINING DATASETS -->
+        <div class="note-card">
+            <h3>3. Combining Datasets</h3>
+            <ul>
+                <li><b>Concatenation:</b> Join DataFrames one below another or side by side using <code>pd.concat()</code>.</li>
+                <li><b>Merge / Join:</b> Combine on common column(s) using <code>pd.merge()</code>.</li>
+                <li><b>Grouping:</b> Use <code>groupby()</code> for group-wise operations.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Merging and Grouping</h4>
+                <pre><code>students = pd.DataFrame({
+    "roll": [1, 2, 3],
+    "name": ["Asha", "Bhavesh", "Chetan"]
+})
+
+marks = pd.DataFrame({
+    "roll": [1, 2, 3],
+    "marks": [85, 90, 78]
+})
+
+# merge on 'roll'
+result = pd.merge(students, marks, on="roll")
+print("Merged Data:")
+print(result)
+
+# groupby example (average marks by city)
+result["city"] = ["Pune", "Mumbai", "Pune"]
+print(result.groupby("city")["marks"].mean())</code></pre>
+                <p>✔ Shows merging two tables and computing average marks per city.</p>
+            </div>
+        </div>
+
+        <!-- VISUALIZATION WITH MATPLOTLIB -->
+        <div class="note-card">
+            <h3>4. Visualization with Matplotlib</h3>
+            <ul>
+                <li><b>Matplotlib:</b> Library for plotting graphs in Python.</li>
+                <li>Basic plots: line plot, bar chart, histogram, scatter plot.</li>
+                <li>Important functions: <code>plot()</code>, <code>bar()</code>, <code>hist()</code>, <code>scatter()</code>, <code>xlabel()</code>, <code>ylabel()</code>, <code>title()</code>, <code>legend()</code>.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Simple Line and Scatter Plot</h4>
+                <pre><code>import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [3, 8, 2, 10, 6]
+
+# line plot
+plt.plot(x, y, marker="o")
+plt.title("Simple Line Plot")
+plt.xlabel("X values")
+plt.ylabel("Y values")
+plt.show()
+
+# scatter plot
+plt.scatter(x, y)
+plt.title("Simple Scatter Plot")
+plt.xlabel("X values")
+plt.ylabel("Y values")
+plt.show()</code></pre>
+                <p>✔ Creates one line plot and one scatter plot from the same data.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | Python – Module 3
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Programming – Module 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>R Programming – Module 2</h1>
+    <p>Matrices, Input / Output, Visualization in R</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="python.html">Python</a>
+    <a href="rprogramming.html">rprogramming</a>
+    <a href="r_module1.html">R Module 1</a>
+    <a href="r_module3.html">R Module 3</a>
+</nav>
+
+<section class="container subject-page r-page">
+
+    <div class="download-section">
+        <a href="pdf/r-module2-notes.pdf" class="download-btn" download>
+            📥 Download R Module 2 Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 2: Matrices, Input / Output, Visualization in R</h2>
+
+    <div class="chapter-list">
+
+        <!-- 1. MATRICES -->
+        <article class="note-card">
+            <h3>1. Matrices in R</h3>
+
+            <p>A <b>matrix</b> in R is a 2-dimensional data structure with rows and columns,
+               where all elements are of the same type (numeric, character, etc.).</p>
+
+            <h4>1.1 Creating Matrices</h4>
+            <p>Use the <code>matrix()</code> function. Important arguments are
+               <code>data</code>, <code>nrow</code>, <code>ncol</code>, and <code>byrow</code>.</p>
+
+            <div class="note-box">
+                <h4>Example: Basic Matrix Creation</h4>
+                <pre><code># create 2x3 matrix filled column-wise
+m &lt;- matrix(1:6, nrow = 2, ncol = 3)
+m
+
+# create 2x3 matrix filled row-wise
+m2 &lt;- matrix(1:6, nrow = 2, ncol = 3, byrow = TRUE)
+m2
+                </code></pre>
+            </div>
+
+            <h4>1.2 Adding / Removing Rows and Columns</h4>
+            <ul>
+                <li><code>rbind()</code> – add rows</li>
+                <li><code>cbind()</code> – add columns</li>
+                <li>Negative indices can be used to remove rows/columns.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Add and Remove Rows / Columns</h4>
+                <pre><code>m &lt;- matrix(1:6, nrow = 2)
+
+# add a new row
+new_row &lt;- c(7, 8, 9)
+m &lt;- rbind(m, new_row)
+
+# add a new column
+new_col &lt;- c(10, 11, 12)
+m &lt;- cbind(m, new_col)
+
+# remove 2nd row
+m[-2, ]
+                </code></pre>
+            </div>
+
+            <h4>1.3 Matrix Operations</h4>
+            <ul>
+                <li>Element-wise operations: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></li>
+                <li>Matrix multiplication: <code>%*%</code></li>
+                <li>Transpose: <code>t(m)</code></li>
+                <li>Special functions: <code>rowSums()</code>, <code>colSums()</code>, <code>rowMeans()</code>, <code>colMeans()</code></li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Matrix Arithmetic</h4>
+                <pre><code>A &lt;- matrix(c(1, 2, 3, 4), nrow = 2)
+B &lt;- matrix(c(5, 6, 7, 8), nrow = 2)
+
+A + B           # element-wise addition
+A * B           # element-wise multiplication
+A %*% B         # matrix multiplication
+
+rowSums(A)      # sum of each row
+colMeans(B)     # mean of each column
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- 2. LISTS AND DATA FRAMES -->
+        <article class="note-card">
+            <h3>2. Lists and Data Frames</h3>
+
+            <h4>2.1 Lists</h4>
+            <p>A <b>list</b> can hold elements of different types: numbers, strings, vectors,
+               even other lists (recursive lists).</p>
+
+            <div class="note-box">
+                <h4>Example: Creating and Accessing a List</h4>
+                <pre><code>my_list &lt;- list(
+  name = "Riya",
+  marks = c(80, 85, 90),
+  passed = TRUE
+)
+
+my_list$name        # access by name
+my_list[[2]]        # access second element
+
+length(my_list)     # number of elements in list
+                </code></pre>
+            </div>
+
+            <h4>2.2 Data Frames</h4>
+            <p>A <b>data frame</b> is like a table: each column can be of a different type,
+               but all columns must have the same number of rows.</p>
+
+            <div class="note-box">
+                <h4>Example: Creating and Using Data Frames</h4>
+                <pre><code># create data frame
+students &lt;- data.frame(
+  Name  = c("Asha", "Bhavesh", "Chetan"),
+  Marks = c(85, 90, 78),
+  City  = c("Pune", "Mumbai", "Nashik")
+)
+
+students              # print all rows
+students$Marks        # access column
+students[1, ]         # first row
+students[ , "City"]   # City column
+
+# add new column
+students$Result &lt;- ifelse(students$Marks &gt;= 80, "Pass", "Fail")
+
+# remove a column
+students$City &lt;- NULL
+                </code></pre>
+            </div>
+
+            <h4>2.3 Merging Data Frames, Factors &amp; Tables</h4>
+            <p>You can merge/join data frames using <code>merge()</code> on a common column.
+               Categorical variables are often stored as <b>factors</b>.</p>
+
+            <div class="note-box">
+                <h4>Example: Merge and Factor</h4>
+                <pre><code>df1 &lt;- data.frame(id = c(1, 2, 3), name = c("A", "B", "C"))
+df2 &lt;- data.frame(id = c(1, 2, 3), marks = c(80, 70, 90))
+
+merged &lt;- merge(df1, df2, by = "id")
+merged
+
+merged$grade &lt;- factor(
+  ifelse(merged$marks &gt;= 80, "High", "Low"),
+  levels = c("Low", "High")
+)
+
+table(merged$grade)   # frequency table
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- 3. INPUT / OUTPUT -->
+        <article class="note-card">
+            <h3>3. Input / Output in R</h3>
+
+            <p>R can read and write data from various file formats such as CSV, text, Excel, etc.</p>
+
+            <h4>3.1 Reading Data</h4>
+            <ul>
+                <li><code>read.csv("file.csv")</code> – read comma-separated file</li>
+                <li><code>read.table()</code> – general text file</li>
+            </ul>
+
+            <h4>3.2 Writing Data</h4>
+            <ul>
+                <li><code>write.csv(df, "out.csv")</code> – save data frame to CSV</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Reading and Writing a CSV File</h4>
+                <pre><code># read CSV file (file must be in working directory)
+df &lt;- read.csv("students.csv")
+head(df)         # first few rows
+
+# process: filter passed students
+passed &lt;- subset(df, Result == "Pass")
+
+# write filtered data to new file
+write.csv(passed, "passed_students.csv", row.names = FALSE)
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- 4. FUNCTIONS, SCOPE, RECURSION -->
+        <article class="note-card">
+            <h3>4. Functions, Scope &amp; Recursion</h3>
+
+            <h4>4.1 User Defined Functions</h4>
+            <p>A function in R is created using the <code>function()</code> keyword.</p>
+
+            <div class="note-box">
+                <h4>Example: Simple Function</h4>
+                <pre><code>add &lt;- function(x, y) {
+  result &lt;- x + y
+  return(result)
+}
+
+add(3, 5)   # 8
+                </code></pre>
+            </div>
+
+            <h4>4.2 Scope of Variables</h4>
+            <p>Variables created inside a function are <b>local</b>. Variables outside are <b>global</b>.</p>
+
+            <div class="note-box">
+                <h4>Example: Local vs Global</h4>
+                <pre><code>x &lt;- 10      # global
+
+test &lt;- function() {
+  x &lt;- 5   # local inside function
+  print(x)
+}
+
+test()     # prints 5
+x          # still 10
+                </code></pre>
+            </div>
+
+            <h4>4.3 Recursive Functions</h4>
+            <p>A function that calls itself is called a <b>recursive</b> function.</p>
+
+            <div class="note-box">
+                <h4>Example: Factorial using Recursion</h4>
+                <pre><code>fact &lt;- function(n) {
+  if (n == 0) {
+    return(1)
+  } else {
+    return(n * fact(n - 1))
+  }
+}
+
+fact(5)   # 120
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- 5. EXPLORATORY DATA ANALYSIS (EDA) -->
+        <article class="note-card">
+            <h3>5. Exploratory Data Analysis (EDA)</h3>
+
+            <p>EDA is the process of exploring data before building models. It includes
+               <b>data preprocessing</b>, <b>descriptive statistics</b> and visualization.</p>
+
+            <h4>5.1 Descriptive Statistics</h4>
+            <ul>
+                <li><b>Central Tendency:</b> mean, median.</li>
+                <li><b>Variability:</b> range, variance, standard deviation.</li>
+                <li><b>Summary:</b> <code>summary()</code> function in R.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Basic Descriptive Statistics</h4>
+                <pre><code>marks &lt;- c(45, 67, 89, 76, 80, 92)
+
+mean(marks)
+median(marks)
+range(marks)
+var(marks)
+sd(marks)
+summary(marks)
+                </code></pre>
+            </div>
+
+            <h4>5.2 Handling Missing Values and Outliers</h4>
+            <p>Use <code>is.na()</code> to detect missing values and <code>na.omit()</code> to remove them.
+               Outliers can be detected using boxplots or simple rules (e.g. values &gt; mean + 3*sd).</p>
+
+            <div class="note-box">
+                <h4>Example: Handling Missing Values</h4>
+                <pre><code>x &lt;- c(10, 20, NA, 40, 200)
+
+is.na(x)                    # positions of NA
+x_no_na &lt;- na.omit(x)       # remove NA
+
+# simple outlier check: values greater than mean + 2*sd
+mu  &lt;- mean(x_no_na)
+sig &lt;- sd(x_no_na)
+outliers &lt;- x_no_na[x_no_na &gt; mu + 2 * sig]
+outliers
+                </code></pre>
+            </div>
+
+            <h4>5.3 Normalization</h4>
+            <p>Normalization scales data to a fixed range (often 0 to 1).</p>
+
+            <div class="note-box">
+                <h4>Example: Min–Max Normalization</h4>
+                <pre><code>normalize &lt;- function(v) {
+  return( (v - min(v)) / (max(v) - min(v)) )
+}
+
+marks_norm &lt;- normalize(marks)
+marks_norm
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- 6. VISUALIZATION IN R -->
+        <article class="note-card">
+            <h3>6. Visualization in R</h3>
+
+            <p>R has powerful plotting systems. Basic plots come from base R;
+               advanced plots use packages like <code>ggplot2</code>, and 3D plots use packages such as
+               <code>plotly</code> or <code>rgl</code>.</p>
+
+            <h4>6.1 Basic Visualizations</h4>
+            <ul>
+                <li><b>Bar plot:</b> <code>barplot()</code></li>
+                <li><b>Histogram:</b> <code>hist()</code></li>
+                <li><b>Boxplot:</b> <code>boxplot()</code></li>
+                <li><b>Scatter plot:</b> <code>plot()</code></li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Basic Plots</h4>
+                <pre><code>marks &lt;- c(45, 67, 89, 76, 80, 92)
+
+# histogram of marks
+hist(marks, main = "Marks Histogram", xlab = "Marks")
+
+# boxplot
+boxplot(marks, main = "Marks Boxplot", horizontal = TRUE)
+                </code></pre>
+            </div>
+
+            <h4>6.2 Visualization with ggplot2 (Advanced)</h4>
+            <p><code>ggplot2</code> is a powerful package for creating professional plots.</p>
+
+            <div class="note-box">
+                <h4>Example: Scatter Plot using ggplot2</h4>
+                <pre><code>install.packages("ggplot2")    # run once
+library(ggplot2)
+
+df &lt;- data.frame(
+  hours = c(1, 2, 3, 4, 5),
+  marks = c(40, 50, 60, 70, 80)
+)
+
+ggplot(df, aes(x = hours, y = marks)) +
+  geom_point(color = "blue") +
+  geom_line() +
+  ggtitle("Study Hours vs Marks")
+                </code></pre>
+            </div>
+
+            <h4>6.3 3D Plots (Overview)</h4>
+            <p>3D visualizations can be created using packages like <code>plotly</code> or <code>rgl</code>.
+               In syllabus level, it is enough to know that 3D scatter and surface plots can be drawn.</p>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | R Programming – Module 2
+</footer>
+
+</body>
+</html>

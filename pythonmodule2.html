@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python – Module 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Python Programming – Module 2</h1>
+    <p>Arrays, Lists &amp; Tuples, Strings, Functions, Dictionaries</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="pythonmodule1.html">Python (Module 1)</a>
+    <a href="pythonmodule2.html">Python (Module 2)</a>
+    <a href="pythonmodule3.html">Python (Module 3)</a>
+    <a href="rprogramming.html">R Programming</a>
+</nav>
+
+<section class="container subject-page python-page">
+
+    <div class="download-section">
+        <a href="pdf/python-module2-notes.pdf" class="download-btn" download>
+            📥 Download Module 2 Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 2 – Detailed Concepts with Examples</h2>
+
+    <div class="chapter-list">
+
+        <!-- ARRAYS -->
+        <div class="note-card">
+            <h3>1. Arrays</h3>
+            <ul>
+                <li><b>Array:</b> Collection of elements of the same type stored in contiguous memory.</li>
+                <li>In core Python we commonly use the <code>array</code> module or <code>list</code> as a dynamic array.</li>
+                <li><b>Indexing &amp; Slicing:</b> Use <code>[]</code> and ranges to access elements.</li>
+                <li><b>Basic Operations:</b> Traversing, inserting, deleting, searching.</li>
+                <li><b>Mathematical Operations:</b> Sum, min, max, etc.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Using array module</h4>
+                <pre><code>from array import array
+
+# integer array
+marks = array('i', [50, 60, 70, 80])
+
+print("First element:", marks[0])      # indexing
+print("Slice [1:3]:", marks[1:3])      # slicing
+
+# processing
+total = 0
+for m in marks:
+    total += m
+print("Total =", total)
+print("Average =", total / len(marks))</code></pre>
+                <p>✔ Shows creation, indexing, slicing and simple processing on an integer array.</p>
+            </div>
+        </div>
+
+        <!-- LISTS AND TUPLES -->
+        <div class="note-card">
+            <h3>2. Lists and Tuples</h3>
+            <ul>
+                <li><b>List:</b> Ordered, mutable collection. Elements can be changed.</li>
+                <li><b>Tuple:</b> Ordered, immutable collection. Elements cannot be changed.</li>
+                <li>Common list methods: <code>append()</code>, <code>insert()</code>, <code>remove()</code>, <code>sort()</code>, <code>reverse()</code>.</li>
+                <li>List operations: concatenation (<code>+</code>), repetition (<code>*</code>), membership (<code>in</code>).</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: List vs Tuple</h4>
+                <pre><code>students = ["Asha", "Rahul", "Imran"]   # list
+marks = (85, 90, 78)                  # tuple
+
+students.append("Neha")               # allowed
+print("Students:", students)
+
+# marks[0] = 95   # ❌ error, tuple is immutable
+
+print("First mark:", marks[0])</code></pre>
+                <p>✔ List can be modified, tuple cannot.</p>
+            </div>
+        </div>
+
+        <!-- STRINGS -->
+        <div class="note-card">
+            <h3>3. Strings</h3>
+            <ul>
+                <li>Sequence of characters, immutable.</li>
+                <li>Creating strings using single or double quotes.</li>
+                <li>Important operations: length, indexing, slicing, concatenation, repetition.</li>
+                <li>Useful functions/methods: <code>upper()</code>, <code>lower()</code>, <code>strip()</code>, <code>replace()</code>, <code>find()</code>, <code>split()</code>, <code>join()</code>.</li>
+                <li>Membership: <code>"a" in s</code>, <code>"py" not in s</code>.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Working with Strings</h4>
+                <pre><code>s = "  Python Programming  "
+
+print("Original:", s)
+print("Length:", len(s))
+print("Stripped:", s.strip())
+print("First 6 characters:", s[:6])
+print("Upper case:", s.upper())
+
+# searching and replacing
+print("Index of 'Pro':", s.find("Pro"))
+print("Replace 'Python' with 'Data':", s.replace("Python", "Data"))</code></pre>
+                <p>✔ Demonstrates length, slicing, trimming spaces, case change, searching and replacing.</p>
+            </div>
+        </div>
+
+        <!-- FUNCTIONS -->
+        <div class="note-card">
+            <h3>4. Functions</h3>
+            <ul>
+                <li><b>Function:</b> Block of code that performs a specific task and can be reused.</li>
+                <li><b>Defining:</b> Use <code>def</code> keyword.</li>
+                <li><b>Parameters &amp; Arguments:</b> Values passed into functions.</li>
+                <li><b>Returning Results:</b> Using <code>return</code> statement.</li>
+                <li><b>Multiple Return Values:</b> Return a tuple: <code>return a, b</code>.</li>
+                <li><b>Built-in Functions:</b> <code>len()</code>, <code>sum()</code>, <code>max()</code>, <code>min()</code>, etc.</li>
+                <li><b>Recursive Functions:</b> Function calling itself.</li>
+                <li><b>Lambda (Anonymous) Functions:</b> Small functions defined using <code>lambda</code>.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Normal Function and Lambda</h4>
+                <pre><code>def add(a, b):
+    """Return sum of two numbers."""
+    return a + b
+
+result = add(3, 5)
+print("Sum =", result)
+
+# multiple return values
+def stats(x, y, z):
+    total = x + y + z
+    avg = total / 3
+    return total, avg
+
+t, a = stats(10, 20, 30)
+print("Total:", t, "Average:", a)
+
+# lambda function
+square = lambda n: n * n
+print("Square of 4:", square(4))</code></pre>
+                <p>✔ Shows normal function, function returning multiple values and a lambda function.</p>
+            </div>
+        </div>
+
+        <!-- DICTIONARIES -->
+        <div class="note-card">
+            <h3>5. Dictionaries</h3>
+            <ul>
+                <li><b>Dictionary:</b> Collection of key–value pairs.</li>
+                <li>Syntax: <code>{key: value, key2: value2}</code>.</li>
+                <li>Keys must be unique and immutable; values can be anything.</li>
+                <li>Common methods: <code>keys()</code>, <code>values()</code>, <code>items()</code>, <code>get()</code>, <code>update()</code>, <code>pop()</code>.</li>
+                <li>Looping with <code>for</code>: iterate over keys or items.</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Example: Dictionary Operations</h4>
+                <pre><code>student = {"name": "Riya", "age": 19, "marks": 88}
+
+# accessing
+print(student["name"])
+print(student.get("marks"))
+
+# adding and updating
+student["course"] = "Data Science"
+student["marks"] = 90
+
+# looping
+for key, value in student.items():
+    print(key, ":", value)
+
+# deleting
+student.pop("age")
+print("After pop:", student)</code></pre>
+                <p>✔ Shows creation, access, update, looping and deletion in dictionaries.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | Python – Module 2
+</footer>
+
+</body>
+</html>
