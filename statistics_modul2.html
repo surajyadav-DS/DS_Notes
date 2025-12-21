@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics – Module 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Statistics – Module 2</h1>
+    <p>Correlation and Regression</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics </a>
+    <a href="statistics-module1.html">Statistics Module 1</a>
+    <a href="statistics_modul3.html">statistics modul 3</a>
+</nav>
+
+<section class="container subject-page">
+
+    <div class="download-section">
+        <a href="pdf/statistics-module2-notes.pdf" class="download-btn" download>
+            📥 Download Statistics Module 2 Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 2 – Correlation and Regression (With Solved Examples)</h2>
+
+    <div class="chapter-list">
+
+        <!-- 1. CORRELATION -->
+        <article class="note-card">
+            <h3>1. Correlation</h3>
+
+            <p><b>Correlation</b> measures the degree and direction of relationship between two variables.</p>
+
+            <h4>1.1 Types of Correlation</h4>
+            <ul>
+                <li><b>Positive Correlation:</b> Both variables move in same direction</li>
+                <li><b>Negative Correlation:</b> One increases, other decreases</li>
+                <li><b>Zero Correlation:</b> No relationship</li>
+                <li><b>Perfect Correlation:</b> r = +1 or r = −1</li>
+            </ul>
+
+            <h4>1.2 Scatter Diagram</h4>
+            <p>A graphical method to study correlation. Each pair (x, y) is plotted as a point.</p>
+
+            <ul>
+                <li>Upward trend → Positive correlation</li>
+                <li>Downward trend → Negative correlation</li>
+                <li>No pattern → Zero correlation</li>
+            </ul>
+        </article>
+
+        <!-- 2. KARL PEARSON'S COEFFICIENT -->
+        <article class="note-card">
+            <h3>2. Karl Pearson’s Product Moment Correlation Coefficient</h3>
+
+            <p>The most commonly used measure of correlation.</p>
+
+            <h4>Formula:</h4>
+            <p>
+                r = Σ(x − x̄)(y − ȳ) / √[ Σ(x − x̄)² · Σ(y − ȳ)² ]
+            </p>
+
+            <h4>Properties of r</h4>
+            <ul>
+                <li>−1 ≤ r ≤ +1</li>
+                <li>Independent of change of origin and scale</li>
+                <li>Measures linear relationship only</li>
+            </ul>
+
+            <div class="note-box">
+                <h4>Solved Example</h4>
+                <pre><code>X: 1   2   3
+Y: 2   4   6
+
+x̄ = (1+2+3)/3 = 2
+ȳ = (2+4+6)/3 = 4
+
+(x−x̄): -1  0  1
+(y−ȳ): -2  0  2
+
+Σ(x−x̄)(y−ȳ) = 2 + 0 + 2 = 4
+Σ(x−x̄)² = 2
+Σ(y−ȳ)² = 8
+
+r = 4 / √(2×8)
+r = 1 (Perfect positive correlation)
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- 3. SPEARMAN'S RANK CORRELATION -->
+        <article class="note-card">
+            <h3>3. Spearman’s Rank Correlation Coefficient</h3>
+
+            <p>Used when data is in ranks instead of actual values.</p>
+
+            <h4>Formula (Without Ties):</h4>
+            <p>ρ = 1 − [6Σd² / n(n² − 1)]</p>
+
+            <div class="note-box">
+                <h4>Solved Example (Without Ties)</h4>
+                <pre><code>Rank X: 1  2  3  4
+Rank Y: 2  1  4  3
+
+d = X − Y: -1  1  -1  1
+d²:         1  1   1  1
+
+Σd² = 4
+n = 4
+
+ρ = 1 − (6×4)/(4(16−1))
+ρ = 1 − 24/60
+ρ = 0.6
+                </code></pre>
+            </div>
+
+            <p><b>With ties:</b> Correction factor is added for tied ranks.</p>
+        </article>
+
+        <!-- 4. LINEAR REGRESSION -->
+        <article class="note-card">
+            <h3>4. Linear Regression</h3>
+
+            <p><b>Regression</b> estimates the average relationship between variables and is used for prediction.</p>
+
+            <h4>Regression Lines</h4>
+            <ul>
+                <li>Regression of Y on X</li>
+                <li>Regression of X on Y</li>
+            </ul>
+
+            <h4>Regression Equation:</h4>
+            <p>Y = a + bX</p>
+
+            <div class="note-box">
+                <h4>Solved Example (Least Square Method)</h4>
+                <pre><code>X: 1  2  3
+Y: 2  3  5
+
+Equation: Y = a + bX
+
+Using normal equations:
+ΣY = na + bΣX
+ΣXY = aΣX + bΣX²
+
+Solving equations:
+Regression line: Y = 0.33 + 1.5X
+                </code></pre>
+            </div>
+        </article>
+
+        <!-- 5. CORRELATION vs REGRESSION -->
+        <article class="note-card">
+            <h3>5. Difference Between Correlation and Regression</h3>
+
+            <ul>
+                <li>Correlation measures degree of relationship</li>
+                <li>Regression predicts one variable from another</li>
+                <li>Correlation is symmetric; regression is not</li>
+                <li>Correlation coefficient has no unit</li>
+            </ul>
+
+            <h4>Relation Between Correlation & Regression</h4>
+            <p>r = ± √(b₁ × b₂)</p>
+        </article>
+
+        <!-- 6. MULTIPLE CORRELATION & REGRESSION -->
+        <article class="note-card">
+            <h3>6. Multiple Correlation & Regression</h3>
+
+            <p><b>Multiple Correlation</b> studies relationship between one variable and two or more variables.</p>
+
+            <p><b>Multiple Regression</b> predicts a dependent variable using multiple independent variables.</p>
+
+            <h4>Multiple Regression Equation</h4>
+            <p>Y = a + b₁X₁ + b₂X₂</p>
+
+            <h4>Logistic Regression</h4>
+            <ul>
+                <li>Used when dependent variable is categorical</li>
+                <li>Example: Pass/Fail, Yes/No</li>
+                <li>Widely used in data science & machine learning</li>
+            </ul>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | Statistics – Module 2
+</footer>
+
+</body>
+</html>

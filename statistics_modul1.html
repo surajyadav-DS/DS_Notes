@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics – Module 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Statistics – Module 1</h1>
+    <p>Introduction of Statistics, Measures of Central Tendency & Dispersion</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="statistics_modul2.html">statistics_modul2</a>
+    <a href="statistics_modul3.html">statistics_modul3</a>
+</nav>
+
+<section class="container subject-page">
+
+    <div class="download-section">
+        <a href="pdf/statistics-module1-notes.pdf" class="download-btn" download>
+            📥 Download Statistics Module 1 Notes (PDF)
+        </a>
+    </div>
+
+    <h2>Module 1 – Detailed Notes with Solved Examples</h2>
+
+    <div class="chapter-list">
+
+        <!-- INTRODUCTION OF STATISTICS -->
+        <article class="note-card">
+            <h3>1. Introduction of Statistics</h3>
+
+            <p><b>Statistics</b> is the science of collecting, organizing, presenting,
+               analyzing and interpreting numerical data.</p>
+
+            <h4>1.1 Importance of Statistics</h4>
+            <ul>
+                <li>Helps in decision making</li>
+                <li>Useful in economics, business, medicine and data science</li>
+                <li>Summarizes large data into meaningful form</li>
+            </ul>
+
+            <h4>1.2 Types of Characteristics (Variables)</h4>
+            <ul>
+                <li><b>Qualitative:</b> Gender, color, type</li>
+                <li><b>Quantitative:</b> Age, marks, height</li>
+            </ul>
+
+            <h4>1.3 Types of Scales</h4>
+            <ul>
+                <li><b>Nominal:</b> Names (gender, blood group)</li>
+                <li><b>Ordinal:</b> Order (rank, grade)</li>
+                <li><b>Interval:</b> Equal intervals, no true zero (temperature)</li>
+                <li><b>Ratio:</b> Equal intervals with true zero (height, weight)</li>
+            </ul>
+
+            <h4>1.4 Frequency Distribution</h4>
+            <p>It shows how frequently each value occurs.</p>
+
+            <div class="note-box">
+                <h4>Example: Ungrouped Frequency Distribution</h4>
+                <pre><code>Marks: 40, 45, 40, 50, 45, 40
+
+Value   Frequency
+40      3
+45      2
+50      1
+                </code></pre>
+            </div>
+
+            <p><b>Cumulative Frequency</b> is the running total of frequencies.</p>
+
+            <p><b>Graphical Representation:</b> Histogram, Ogive (Less than & More than curves)</p>
+        </article>
+
+        <!-- MEASURES OF CENTRAL TENDENCY -->
+        <article class="note-card">
+            <h3>2. Measures of Central Tendency</h3>
+
+            <p>Measures that describe the center or typical value of a dataset.</p>
+
+            <h4>2.1 Characteristics of Good Measure</h4>
+            <ul>
+                <li>Rigidly defined</li>
+                <li>Easy to understand</li>
+                <li>Based on all observations</li>
+                <li>Not affected by extreme values</li>
+            </ul>
+
+            <h4>2.2 Arithmetic Mean</h4>
+            <p><b>Formula (Ungrouped):</b></p>
+            <p>Mean = Σx / n</p>
+
+            <div class="note-box">
+                <h4>Solved Example (Ungrouped Data)</h4>
+                <pre><code>Data: 10, 20, 30, 40
+
+Σx = 10 + 20 + 30 + 40 = 100
+n = 4
+
+Mean = 100 / 4 = 25
+                </code></pre>
+            </div>
+
+            <p><b>Mean for Grouped Data:</b></p>
+            <p>Mean = Σfx / Σf</p>
+
+            <div class="note-box">
+                <h4>Solved Example (Grouped Data)</h4>
+                <pre><code>Class   Frequency (f)   Mid-value (x)   fx
+0–10        5               5            25
+10–20       3              15            45
+
+Σf = 8
+Σfx = 70
+
+Mean = 70 / 8 = 8.75
+                </code></pre>
+            </div>
+
+            <h4>2.3 Median</h4>
+            <p>The middle value after arranging data in ascending order.</p>
+
+            <div class="note-box">
+                <h4>Solved Example</h4>
+                <pre><code>Data: 3, 7, 9, 15, 18
+
+n = 5 (odd)
+Median = 3rd value = 9
+                </code></pre>
+            </div>
+
+            <h4>2.4 Mode</h4>
+            <p>Value that occurs most frequently.</p>
+
+            <div class="note-box">
+                <h4>Solved Example</h4>
+                <pre><code>Data: 2, 4, 4, 6, 8
+Mode = 4
+                </code></pre>
+            </div>
+
+            <h4>2.5 Partition Values</h4>
+            <ul>
+                <li><b>Quartiles:</b> Q1, Q2, Q3</li>
+                <li><b>Deciles:</b> D1 to D9</li>
+                <li><b>Percentiles:</b> P1 to P99</li>
+            </ul>
+        </article>
+
+        <!-- MEASURES OF DISPERSION -->
+        <article class="note-card">
+            <h3>3. Measures of Dispersion</h3>
+
+            <p>Measures of dispersion show how data values are spread around the center.</p>
+
+            <h4>3.1 Requirements of Good Measure</h4>
+            <ul>
+                <li>Simple to understand</li>
+                <li>Rigidly defined</li>
+                <li>Not affected by extreme values</li>
+            </ul>
+
+            <h4>3.2 Absolute Measures</h4>
+            <ul>
+                <li>Range</li>
+                <li>Quartile Deviation</li>
+                <li>Mean Deviation</li>
+                <li>Standard Deviation</li>
+            </ul>
+
+            <h4>Range</h4>
+            <p>Range = Maximum – Minimum</p>
+
+            <div class="note-box">
+                <h4>Solved Example</h4>
+                <pre><code>Data: 5, 10, 20, 30
+
+Range = 30 – 5 = 25
+                </code></pre>
+            </div>
+
+            <h4>Standard Deviation (Ungrouped)</h4>
+            <p>σ = √( Σ(x – x̄)² / n )</p>
+
+            <div class="note-box">
+                <h4>Solved Example</h4>
+                <pre><code>Data: 2, 4, 6
+
+Mean = (2+4+6)/3 = 4
+
+(x - mean): -2, 0, 2
+(x - mean)²: 4, 0, 4
+
+σ = √(8 / 3) = 1.63
+                </code></pre>
+            </div>
+
+            <h4>3.3 Relative Measures</h4>
+            <ul>
+                <li>Coefficient of Range</li>
+                <li>Coefficient of Quartile Deviation</li>
+                <li>Coefficient of Variation (CV)</li>
+            </ul>
+
+            <h4>3.4 Moments</h4>
+            <p>Moments measure the shape of distribution.</p>
+
+            <ul>
+                <li><b>Raw Moments:</b> Calculated from origin</li>
+                <li><b>Central Moments:</b> Calculated from mean</li>
+            </ul>
+
+            <h4>Skewness & Kurtosis</h4>
+            <ul>
+                <li><b>Skewness:</b> Measure of asymmetry</li>
+                <li><b>Kurtosis:</b> Measure of peakedness</li>
+            </ul>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Data Science Notes | Statistics – Module 1
+</footer>
+
+</body>
+</html>
